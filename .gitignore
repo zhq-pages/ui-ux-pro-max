@@ -1,0 +1,7 @@
+# 可再生成的中间产物（gen-demos 输出）；验证截图 shots 保留提交
+tools/out/*
+!tools/out/shots/
+
+# 系统/编辑器
+Thumbs.db
+.DS_Store

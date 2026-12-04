@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风格演示 · 设计风格图鉴</title>
+<meta name="description" content="设计风格全屏交互演示：实时渲染 Demo、配色、字体与适用场景。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500;700;800&family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cpath d='M8 22V10l8 6 8-6v12' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="detail-body">
+
+<!-- ======= 详情顶栏 ======= -->
+<header class="detail-head">
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>返回图鉴</span>
+  </a>
+  <div class="d-title">
+    <div class="d-title-row">
+      <span class="d-no mono" id="dNo">#01</span>
+      <h1 id="dName">加载中…</h1>
+      <span class="badge" id="dStatus" hidden></span>
+    </div>
+    <p class="d-zh" id="dZh"></p>
+  </div>
+  <div class="detail-nav">
+    <span class="m-pos mono" id="dPos"></span>
+    <button class="nav-btn" id="dPrev" aria-label="上一个风格" title="← 上一个">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="nav-btn" id="dNext" aria-label="下一个风格" title="→ 下一个">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="seg" role="group" aria-label="预览尺寸">
+      <button class="seg-btn on" data-w="full" id="segFull">桌面</button>
+      <button class="seg-btn" data-w="phone" id="segPhone">移动</button>
+    </div>
+    <button class="nav-btn" id="dOpen" aria-label="在新标签页打开纯 Demo" title="在新标签页打开纯 Demo">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3M12 4h4v4M16.5 3.5 9 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ======= 主体：舞台 + 侧栏 ======= -->
+<main class="detail-main">
+  <div class="demo-stage" id="dStage">
+    <div class="demo-frame" id="dFrame"></div>
+  </div>
+  <aside class="detail-side">
+    <p class="m-desc" id="dDesc"></p>
+    <section class="side-sec">
+      <h3 class="mono">PALETTE 配色</h3>
+      <div class="palette" id="dPalette"></div>
+    </section>
+    <section class="side-sec">
+      <h3 class="mono">META 信息</h3>
+      <dl class="meta-list" id="dMeta"></dl>
+    </section>
+    <section class="side-sec">
+      <h3 class="mono">KEYWORDS 关键词</h3>
+      <div class="tagrow" id="dTags"></div>
+    </section>
+    <section class="side-sec">
+      <h3 class="mono">FONTS 字体</h3>
+      <div class="font-list" id="dFonts"></div>
+    </section>
+  </aside>
+</main>
+
+<div class="detail-missing" id="dMissing" hidden>
+  <p>没有找到这个风格，<a href="index.html">返回图鉴</a>重新挑选吧。</p>
+</div>
+
+<script src="js/demo.js"></script>
+<script src="js/data-p1.js"></script>
+<script src="js/data-p2.js"></script>
+<script src="js/data-p3.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>
